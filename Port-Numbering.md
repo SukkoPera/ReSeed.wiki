@@ -1,6 +1,6 @@
 1. Write a value N at the User Port register depending on the port you want to read. General formula for port P is the following:
 
-   N = ((P - 1) << 5) | 0x1F
+   ```N = ((P - 1) << 5) | 0x1F```
 
    Or just pick your value from the following table:
 
