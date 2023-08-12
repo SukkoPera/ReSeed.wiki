@@ -28,7 +28,7 @@ Q1 is a dual footprint that can either accept a BC547/8/9 transistor in the bott
 
 You can also use your favorite transistor, just make sure to install it correctly using the markings on the back of the board.
 
-## Binary counter
+## Binary Counter
 In V2 it is no longer required to use an old CMOS 4520 counter IC at U2. If you manage to find one that's fine, then:
   - Do not install C20
   - Use 0R for R11 or just bridge it
@@ -38,6 +38,9 @@ If you prefer to use a modern fast chip like the CD74HCT4520E:
   - Use 100R for R11
 
 Regardless of what you choose, make sure to solder the center and RST pads of JP2 on the back of the board. This should always work, but if your SID sounds bad (especially after a reset), try the other setting.
+
+## Analog Joystick Capacitors
+Strictly speaking, you should install 1.8 nF caps at C3/4 for MOS 6581 or 2.2 nF for MOS 8580. This is something we had ignored in V1, just using 3.9 nF caps in all cases. I did a lot of testing but have not come up with a final answer: at first it looked like using the proper caps would yield a somewhat "extended" usable range of the paddles (they would max out towards the actual end of the rotation), but then I started having strange problems of the X and Y pots conflicting with one another. I later realized that the problems could have been caused by oxidized contacts, so I'm really not sure what to recommend, but 3.9 nF should work decently in all cases. 
 
 ## GAL Equations
 Last but not least, V2 comes with new equations for the GAL, make sure to program it with the new file, equations for V1 are not compatible.
