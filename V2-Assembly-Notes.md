@@ -1,6 +1,6 @@
 When assembling a V2 card, the first you will have to do is make a few decisions:
 
-### Step-up Regulator
+## Step-up Regulator
 There are three ways to create the SID auxiliary voltage in V2:
 1. The same TL497-based circuit used in V1: well, with R8 = 3.3 Ω, C15 = 100pF and L1 = 100uH it worked pretty well after all, didn't it? If you decide to go on this way, just close JP3 on the back of the board and do NOT mount U6. **Be careful with R9** as usual: R9 = 11k for MOS 6581 and R9 = 7.87k for MOS 8580.
 2. One of those MT3608-based DC-DC step-up modules that can be bought on Chinese portals: this is a good choice because the switching frequency of said modules is way higher than the TL497's, they are cheeeeap and they will save you from soldering quite a few components. In fact if you go this way, you must avoid installing the following components: U5, U6, C15, C16, C17, C18, C19, L1, R8, R9, R10. Just solder your module inside the dashed box on the right area of the board, making sure to match the orientation (see the back of the board) and close JP3 on the back of the board.
@@ -16,9 +16,15 @@ There are three ways to create the SID auxiliary voltage in V2:
    - Enjoy!
 
    I know it's cumbersome but it only needs to be done once.
-3. Option 3 is actually complementary to one of the other two: in fact, if you are really paranoid about noise, you might frown upon switching regulators, so we give you the option of making a second stage of regulation through a linear regulator, which should "eat" any switching noise and provide the SID with very stable power. To take advantage of this option, pick your favorite between options 1 and 2 and ignore the instructions to close JP3. Then, regardless of the SID model:
-   - If you went with option 1, use 12.7k for R9.
+3. Option 3 is actually complementary to one of the other two: in fact, if you are really paranoid about noise, you might frown upon switching regulators, so we give you the option of making a second stage of regulation through a linear regulator, which should "eat" any switching noise and provide the SID with very stable power. To take advantage of this option, pick your favorite between options 1 and 2 and ignore the instructions to close JP3. Then:
+   - If you went with option 1, use 12.7k for R9, regardless of the SID model.
    - If you went with option 2, set the screw to that you read about 14V for MOS 6581 or 11V for MOS 8580.
    - Install an LM7812 regulator at U6 for MOS 6581 or LM7809 for MOS 8580 (**Be careful!**).
 
    In all honesty, I feel this option is a bit overkill, as the switching frequency is outside the audible range in all cases, but it's your choice.
+
+## Amplifier Transistor
+Q1 is a dual footprint that can either accept a BC547/8/9 transistor in the bottom footprint (same transistor used on V1) or a 2SC1815 transistor in the top footprint, which is the same transistor used in the original C64 circuit and all over the C16/+4.
+
+You can also use your favorite transistor, just make sure to install it correctly using the markings on the back of the board.
+
