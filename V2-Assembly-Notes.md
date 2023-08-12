@@ -39,7 +39,7 @@ If you prefer to use a modern fast chip like the CD74HCT4520E:
 
 Regardless of what you choose, make sure to solder the center and RST pads of JP2 on the back of the board. This should always work, but if your SID sounds bad (especially after a reset), try the other setting.
 
-## Analog Joystick Capacitors
+## Paddle Capacitors
 Strictly speaking, you should install 1.8 nF caps at C3/4 for MOS 6581 or 2.2 nF for MOS 8580. This is something we had ignored in V1, just using 3.9 nF caps in all cases. I did a lot of testing but have not come up with a final answer: at first it looked like using the proper caps would yield a somewhat "extended" usable range of the paddles (they would max out towards the actual end of the rotation), but then I started having strange problems of the X and Y pots conflicting with one another. I later realized that the problems could have been caused by oxidized contacts, so I'm really not sure what to recommend, but 3.9 nF should work decently in all cases. 
 
 ## GAL Equations
