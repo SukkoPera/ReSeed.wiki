@@ -9,7 +9,7 @@ There are three ways to create the SID auxiliary voltage in V2:
    - Mount all the components on your board EXCEPT the SID.
    - Plug the board into your computer and turn it on.
    - Take a multimeter, put it into voltage mode and put the black probe on the CENTRAL hole of U6 and the red one on its TOP hole.
-   - Turn the screw on the step-up module until you read either **12V for MOS 6581** or **9V for MOS 8580**. Try to get as close as possible.
+   - Turn the screw on the step-up module until you read either **12V for MOS 6581** or **9V for MOS 8580** (**Be careful!**). Try to get as close as possible.
    - Power off the computer, wait 30 seconds, power it back on and measure again, correcting in case.
    - If you have the possibility, drop a drop (!) of some threadlocking liquid on the screw so that it will never move again. If it moves in the wrong direction, it can kill your SID!
    - Plug your SID, turn on the machine and measure again.
