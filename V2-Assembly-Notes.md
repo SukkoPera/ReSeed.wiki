@@ -28,3 +28,16 @@ Q1 is a dual footprint that can either accept a BC547/8/9 transistor in the bott
 
 You can also use your favorite transistor, just make sure to install it correctly using the markings on the back of the board.
 
+## Binary counter
+In V2 it is no longer required to use an old CMOS 4520 counter IC at U2. If you manage to find one that's fine, then:
+  - Do not install C20
+  - Use 0R for R11 or just bridge it
+
+If you prefer to use a modern fast chip like the CD74HCT4520E:
+  - Install C20 (470 pF)
+  - Use 100R for R11
+
+Regardless of what you choose, make sure to solder the center and RST pads of JP2 on the back of the board. This should always work, but if your SID sounds bad (especially after a reset), try the other setting.
+
+## GAL Equations
+Last but not least, V2 comes with new equations for the GAL, make sure to program it with the new file, equations for V1 are not compatible.
