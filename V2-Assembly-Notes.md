@@ -8,7 +8,7 @@ There are three ways to create the SID auxiliary voltage in V2:
    Note that **you must calibrate the output voltage before plugging in your SID or you will break it!** The procedure is as follows:
    - Mount all the components on your board EXCEPT the SID.
    - Plug the board into your computer and turn it on.
-   - Take a multimeter, put it into voltage mode and put the black probe on the CENTRAL hole of U6 and the red one on one of its other holes.
+   - Take a multimeter, put it into voltage mode and put the black probe on the CENTRAL hole of U6 and the red one on its TOP hole.
    - Turn the screw on the step-up module until you read either 12V for MOS 6581 or 9V for MOS 8580. Try to get as close as possible.
    - Power off the computer, wait 30 seconds, power it back on and measure again, correcting in case.
    - If you have the possibility, drop a drop (!) of some threadlocking liquid on the screw so that it will never move again. If it moves in the wrong direction, it can kill your SID!
@@ -16,3 +16,9 @@ There are three ways to create the SID auxiliary voltage in V2:
    - Enjoy!
 
    I know it's cumbersome but it only needs to be done once.
+3. Option 3 is actually complementary to one of the other two: in fact, if you are really paranoid about noise, you might frown upon switching regulators, so we give you the option of making a second stage of regulation through a linear regulator, which should "eat" any switching noise and provide the SID with very stable power. To take advantage of this option, pick your favorite between options 1 and 2 and ignore the instructions to close JP3. Then, regardless of the SID model:
+   - If you went with option 1, use 12.7k for R9.
+   - If you went with option 2, set the screw to that you read about 14V for MOS 6581 or 11V for MOS 8580.
+   - Install an LM7812 regulator at U6 for MOS 6581 or LM7809 for MOS 8580 (**Be careful!**).
+
+   In all honesty, I feel this option is a bit overkill, as the switching frequency is outside the audible range in all cases, but it's your choice.
