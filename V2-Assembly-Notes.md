@@ -18,7 +18,7 @@ There are three ways to create the SID auxiliary voltage in V2:
    I know it's cumbersome but it only needs to be done once.
 3. Option 3 is actually complementary to one of the other two: in fact, if you are really paranoid about noise, you might frown upon switching regulators, so we give you the option of making a second stage of regulation through a linear regulator, which should "eat" any switching noise and provide the SID with very stable power. To take advantage of this option, pick your favorite between options 1 and 2 and ignore the instructions to close JP3. Then:
    - If you went with option 1, use 12.7k for R9, regardless of the SID model.
-   - If you went with option 2, set the screw to that you read about **14V for MOS 6581** or **11V for MOS 8580**.
+   - If you went with option 2, set the screw so that you read about **14V for MOS 6581** or **11V for MOS 8580**.
    - Install an **LM7812 regulator at U6 for MOS 6581** or **LM7809 for MOS 8580** (**Be careful!**).
    - **Make sure JP3 is open** and measure the voltage between pins 14 and 28 of the SID before plugging it in.
 
