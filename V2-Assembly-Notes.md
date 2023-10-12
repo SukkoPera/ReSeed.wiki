@@ -46,7 +46,7 @@ There are three ways to create the SID auxiliary voltage in V2:
 # Amplifier Transistor
 Q1 is a dual footprint that can either accept a BC547/8/9 transistor in the bottom footprint (same transistor used on V1) or a 2SC1815 transistor in the top footprint, which is the same transistor used in the original C64 circuit and all over the C16/+4.
 
-You can also use your favorite transistor, just make sure to install it correctly using the markings on the back of the board.
+You can also use your favorite NPN transistor, just make sure to install it correctly using the markings on the back of the board.
 
 # Binary Counter
 In V2 it is no longer required to use an old CMOS 4520 counter IC at U2. If you manage to find one that's fine, then:
