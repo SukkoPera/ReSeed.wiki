@@ -10,7 +10,8 @@ Die Lautstärke können Sie mit einem kleinen Schraubenzieher am Regler auf der 
 An der links liegenden 3,5mm-Klinkenbuchse können Sie direkt einen Kopfhörer oder Ihre Stereo-Anlage anschließen. Dazu muß jedoch der Schalter in die linke Position geschoben werden, womit auch die Ausgabe über den Computer unterbrochen wird.
 
 ## Nutzung der SID-Karte (Sound)
-Zur leichteren Nutzung der SID-Karte liegt dieser Anleitung eine Tabelle mit ausführlicher Beschreibung der Register des SID-Chip bei. 
+Zur leichteren Nutzung der SID-Karte liegt dieser Anleitung eine Tabelle mit ausführlicher Beschreibung der Register des SID-Chip bei.
+
 Die Nutzung der SID-Karte in Demos und Spielen für tolle Sounds gestaltet sich besonders einfach. Die meisten Sounds auf dem Plus/4 sind direkt vom C64 übernommen. Dabei werden von der Routine die Daten sogar noch in den Originalbereich des SID beim C64 ($d400-$d41f) geschrieben. Spezielle Konverter lesen diese Daten aus diesem Bereich wieder aus und bearbeiten sie mit großem Aufwand so, daß sie vom TED genutzt werden können. Mit der SID-Karte hat man es jedoch leichter: Man verlängert die Interruptroutine um ein kleines Kopierprogramm, das die Daten von $d400-$d418 nach $fd40 kopiert. Auf der Diskette befindet sich dazu eine fertige Routine, die im folgenden beschrieben wird. Dabei wird ausgegangen, daß sich das Original-C64-Programm ab $1000 befindet, was bei sehr vielen der Fall ist. Auf der Disk befinden sich jede Menge Sounds zur Weiterverwendung. Ein User mit Maschinensprachkenntnis wird sicher gleich die Möglichkeiten der folgenden Routine sehen und sie für sich nutzen und ändern können. Es gibt aber einen kleinen Haken: Manche Player schreiben mehrmals während des Ablaufs in ein Register. Die Kopierroutine kopiert aber nur den letzten Wert in den SID. Abhilfe schafft der sog. Direktkonverter. Näheres dazu können Sie in der "SIGNALS III" (PD) nachlesen. Nun aber zur Bedienung: Laden Sie zuerst den "PLAYER" (nach $3000) vom Monitor aus. Dann das Musikstück, das Sie hören wollen, ebenfalls vom Monitor. Gehen Sie ins BASIC und Starten mit SYS12288. Abschalten können Sie die Musik mit SYS12400. Außerdem ist eine Nutzung auch unter BASIC möglich, wenn der Beginn des BASIC-Programms hinter das Ende der Player-Routine gesetzt wird. Das kann ein Lader erledigen, der im programmierten Direktmodus zunächst das Basicende hochsetzt, dann die Musik und das BASIC-Programm lädt und startet. Nun zur Beschreibung der Routine:
 
 ### START DER MUSIK
@@ -62,7 +63,8 @@ Die Nutzung der SID-Karte in Demos und Spielen für tolle Sounds gestaltet sich 
 . 308a  60        rts         ;...zurück ins BASIC
 ```
 
-(1) Bei der Initialisierung meist 0. In Spielen, in denen mehrere Musiken mit derselben Routine abgespielt werden, wird dort die Nummer des Sounds gesetzt, z. B. bei "7 JINGLES" Deluxe Driver 4.4 
+(1) Bei der Initialisierung meist 0. In Spielen, in denen mehrere Musiken mit derselben Routine abgespielt werden, wird dort die Nummer des Sounds gesetzt, z. B. bei "7 JINGLES" Deluxe Driver 4.4
+
 (2) Interrupt ohne Modulsprung beenden, da einige Sounds die vom Modulinterrupt benutzte Adresse $fb benutzen und es so zum Absturz käme. 
 
 ## Nutzung der SID-Karte (Joy-Port)
