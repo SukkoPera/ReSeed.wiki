@@ -1,4 +1,4 @@
-> NOTE: This document is a transcription of the [original SIDCard documentation](https://plus4world.powweb.com/images/hardware/sidcard_manual.pdf), written in the German language.  Errors in the original program listings are corrected below.
+> NOTE: This document is a transcription of the [original SIDCard documentation](https://plus4world.powweb.com/images/hardware/sidcard_manual.pdf), written in the German language.  The program listing for the music player is updated to present the version distributed with the [Synergy SIDCard Software](https://plus4world.powweb.com/software/Synergy_Sidcard_Software) as it contains several bug fixes.
 
 # Anleitung zur SID-Karte
 
@@ -18,51 +18,51 @@ Die Nutzung der SID-Karte in Demos und Spielen für tolle Sounds gestaltet sich 
 
 ### START DER MUSIK
 ```assembly
-3000  a9 00    lda #$00      ;(1)
-3002  20 00 10 jsr $1000     ;Initialisierung der Musik (Ini)
-3005  78       sei           ;Interrupt verhindern
-3006  a9 18    lda #$18      ;Interrupt-Vektor auf
-3008  a0 30    ldy #$30      ;... Interrupt-Routine setzen
-300a  8d 14 03 sta $0314
-300d  8c 15 03 sty $0315 
-3010  58       cli           ;Interrupt-Freigabe
-3011  60       rts           ;Zurück ins Basic 
+. 3000 a9 00     lda #$00     ; (1) Select subtune from music data.
+. 3002 78        sei          ; disable interrupts
+. 3003 8d 3f ff  sta $ff3f    ; disable ROM (show RAM under ROM)
+. 3006 20 00 10  jsr $1000    ; execute music 'init' routine
+. 3009 a9 18     lda #$18     ; initialize user interrupt routine
+. 300b a0 30     ldy #$30     ; ...
+. 300d 8d 14 03  sta $0314    ; ...
+. 3010 8c 15 03  sty $0315    ; ...
+. 3013 8d 3e ff  sta $ff3e    ; enable ROM (hide RAM under ROM)
+. 3016 58        cli          ; enable interrupts
+. 3017 60        rts          ; return
 ```
 
 ### INTERRUPT-ROUTINE
 ```assembly
-. 3018  ad 09 ff lda $ff09    ; Interrupt-Bit
-. 301b  8d 09 ff sta $ff09    ;...löschen
-. 301e  8d 3f ff sta $ff3f    ;Auf RAM schalten
-. 3021  20 03 10  jsr $1003   ;Sound-Routine ausführen (IRQ)
-. 3024  a0 18     ldy #$18    ;Daten von 
-. 3026  b9 00 d4  lda $d400,y ;... $d400 nach
-. 3029  99 40 fd  sta $fd40,y ;... $fd40 
-. 302c  88        dey         ;... kopieren
-. 302d  10 f7     bpl $3026
-. 302f  8d 3e ff  sta $ff3e   ; ROM einschalten
-. 3032  20 11 db  jsr $db11   ;Tastaturabfrage
-. 3035  20 bf cf  jsr $cfbf   ;Datsette, Uhr, R/S-Abfrage! 
-. 3038  20 ce cd  jsr $cecd   ;TED-Sound bearbeiten
-. 303b  4c c3 fc  jmp $fcc3   ;Interrupt beenden (2) 
+. 3018 ad 09 ff  lda $ff09    ; initialize interrupt bit
+. 301b 8d 09 ff  sta $ff09    ; ...
+. 301e 8d 3f ff  sta $ff3f    ; disable ROM (show RAM under ROM)
+. 3021 20 03 10  jsr $1003    ; execute music 'play' routine
+. 3024 a0 18     ldy #$18     ; copy SID registers to cartridge I/O memory
+. 3026 b9 00 d4  lda $d400,y  ; ...
+. 3029 99 40 fd  sta $fd40,y  ; ...
+. 302c 88        dey          ; ...
+. 302d 10 f7     bpl $3026    ; ...
+. 302f 8d 3e ff  sta $ff3e    ; enable ROM (hide RAM under ROM)
+. 3032 20 bf cf  jsr $cfbf    ; Datasette, Uhr, R/S-Abfrage!
+. 3035 20 cd ce  jsr $cecd    ; TED-Sound bearbeiten
+. 3038 20 11 db  jsr $db11    ; Tastaturabfrage
+. 303b 4c be fc  jmp $fcbe    ; (2) finish interrupt
 ```
 
-### MUSIK BEENDEN 
+### MUSIK BEENDEN
 ```assembly
-. 3070  78        sei         ;Interrupt sperren
-. 3071  a9 0e     lda #$0e    ;Originalwert des 
-. 3073  a0 ce     ldy #$ce    ;... Interruptvektors
-. 3075  8d 14 03  sta $0314   ;...eintragen
-. 3078  8c 15 03  sty $0315
-. 307b  a9 00     lda #$00    ;$bf (Modul-IRQ)
-. 307d  85 fb     sta $fb     ;korrigieren
-. 307f  58        cli         ;Interrupt frei
-. 3080  a0 18     ldy #$18    ;Register
-. 3082  a9 00     lda #$00    ;...des SID
-. 3084  99 40 fd  sta $fd40,y ;...löschen =
-. 3087  88        dey         ;...Ton aus
-. 3088  10 fa     bpl $3084 
-. 308a  60        rts         ;...zurück ins BASIC
+. 3070 78        sei          ; disable interrupts
+. 3071 a9 0e     lda #$0e     ; restore default interrupt routine
+. 3073 a0 ce     ldy #$ce     ; ...
+. 3075 8d 14 03  sta $0314    ; ...
+. 3078 8c 15 03  sty $0315    ; ...
+. 307b 58        cli          ; enable interrupts
+. 307c a0 18     ldy #$18     ; reset (zero) cartridge I/O memory
+. 307e a9 00     lda #$00     ; ...
+. 3080 99 40 fd  sta $fd40,y  ; ...
+. 3083 88        dey          ; ...
+. 3084 10 fa     bpl $3080    ; ...
+. 3086 60        rts          ; return
 ```
 
 (1) Bei der Initialisierung meist 0. In Spielen, in denen mehrere Musiken mit derselben Routine abgespielt werden, wird dort die Nummer des Sounds gesetzt, z. B. bei "7 JINGLES" Deluxe Driver 4.4
