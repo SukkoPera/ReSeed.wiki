@@ -18,11 +18,11 @@ Die Nutzung der SID-Karte in Demos und Spielen für tolle Sounds gestaltet sich 
 
 ### START DER MUSIK
 ```assembly
-. 3000 a9 00     lda #$00     ; (1) Select subtune from music data.
+. 3000 a9 00     lda #$00     ; (1) select subtune from music data.
 . 3002 78        sei          ; disable interrupts
 . 3003 8d 3f ff  sta $ff3f    ; disable ROM (show RAM under ROM)
 . 3006 20 00 10  jsr $1000    ; execute music 'init' routine
-. 3009 a9 18     lda #$18     ; initialize user interrupt routine
+. 3009 a9 18     lda #$18     ; initialize address of user interrupt routine
 . 300b a0 30     ldy #$30     ; ...
 . 300d 8d 14 03  sta $0314    ; ...
 . 3010 8c 15 03  sty $0315    ; ...
@@ -52,7 +52,7 @@ Die Nutzung der SID-Karte in Demos und Spielen für tolle Sounds gestaltet sich 
 ### MUSIK BEENDEN
 ```assembly
 . 3070 78        sei          ; disable interrupts
-. 3071 a9 0e     lda #$0e     ; restore default interrupt routine
+. 3071 a9 0e     lda #$0e     ; restore address of default interrupt routine
 . 3073 a0 ce     ldy #$ce     ; ...
 . 3075 8d 14 03  sta $0314    ; ...
 . 3078 8c 15 03  sty $0315    ; ...
