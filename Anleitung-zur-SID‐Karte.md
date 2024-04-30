@@ -1,3 +1,5 @@
+> NOTE: This document is a transcription of the [original SIDCard documentation](https://plus4world.powweb.com/images/hardware/sidcard_manual.pdf), written in the German language.  Errors in the original program listings are corrected below.
+
 # Anleitung zur SID-Karte
 
 ## Anschluß an Expansionsport
@@ -41,8 +43,8 @@ Die Nutzung der SID-Karte in Demos und Spielen für tolle Sounds gestaltet sich 
 . 302f  8d 3e ff  sta $ff3e   ; ROM einschalten
 . 3032  20 11 db  jsr $db11   ;Tastaturabfrage
 . 3035  20 bf cf  jsr $cfbf   ;Datsette, Uhr, R/S-Abfrage! 
-. 3038  20 cd cd  jsr $cecd   ;TED-Sound bearbeiten
-. 303b  4c be fc  jmp $fcc3   ;Interrupt beenden (2) 
+. 3038  20 ce cd  jsr $cecd   ;TED-Sound bearbeiten
+. 303b  4c c3 fc  jmp $fcc3   ;Interrupt beenden (2) 
 ```
 
 ### MUSIK BEENDEN 
@@ -57,7 +59,7 @@ Die Nutzung der SID-Karte in Demos und Spielen für tolle Sounds gestaltet sich 
 . 307f  58        cli         ;Interrupt frei
 . 3080  a0 18     ldy #$18    ;Register
 . 3082  a9 00     lda #$00    ;...des SID
-. 3084  99 40 fd  sta $fd40,  ;...löschen =
+. 3084  99 40 fd  sta $fd40,y ;...löschen =
 . 3087  88        dey         ;...Ton aus
 . 3088  10 fa     bpl $3084 
 . 308a  60        rts         ;...zurück ins BASIC
